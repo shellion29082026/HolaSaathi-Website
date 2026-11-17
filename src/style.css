@@ -11,3 +11,28 @@
 .policyFallback{padding:16px 20px;text-align:center;color:#5e5a54;font-size:14px}
 .policyFallback a{color:#a34d2a;text-decoration:underline;font-weight:700}
 @media(max-width:700px){.policyViewer iframe{height:72vh;min-height:520px}.policyDownload{margin-top:16px}}
+
+
+/* Motion polish: reveal-on-scroll, layered hover states and tactile interactions */
+.scrollReveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.scrollReveal.isVisible{opacity:1;transform:translate3d(0,0,0)}
+.roleCard,.value,.featureCard,.contactForm,.flowItem,.store,.social a{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s,background-color .35s}
+.value:hover,.featureCard:hover{transform:translateY(-7px);box-shadow:0 18px 40px #3b233012;border-color:#edb4c3}
+.featurePhoto{overflow:visible}
+.featurePhoto>img{transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.featurePhoto:hover>img{transform:scale(1.025) rotate(-.5deg);box-shadow:0 25px 55px #3b233020}
+.pageHero>img{animation:heroZoom 20s ease-in-out infinite alternate}
+.nav .navcta{transition:transform .25s,background .25s,box-shadow .25s}
+.nav .navcta:hover{transform:translateY(-2px);background:#d85e80;box-shadow:0 10px 25px #d85e8030}
+.contactForm{box-shadow:0 15px 50px #3b23300b}
+.contactForm:focus-within{box-shadow:0 20px 55px #d65e7e18}
+.contactForm input,.contactForm select,.contactForm textarea{transition:border-color .25s,box-shadow .25s,transform .25s}
+.contactForm input:focus,.contactForm select:focus,.contactForm textarea:focus{border-color:#dc7793;box-shadow:0 0 0 4px #dc77931c}
+.social a:hover{transform:translateY(-4px);background:#ffffff18;border-color:#ff9eb4;color:#ff9eb4}
+.store:hover{transform:translateY(-5px);border-color:#ff9eb4;background:#ffffff12}
+.contactHint{font-size:11px!important;color:#988d97!important;margin-top:25px}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #f36c8d00}50%{box-shadow:0 0 0 10px #f36c8d12}}
+.brandmark{animation:softPulse 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.scrollReveal{opacity:1;transform:none;transition:none;will-change:auto}.brandmark{animation:none}}
+
+.contactForm button:disabled{opacity:.65;cursor:wait;transform:none}.formError{font-size:11px;color:#a33b45;line-height:1.6}.formError a{font-weight:800;text-decoration:underline}
