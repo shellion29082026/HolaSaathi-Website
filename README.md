@@ -1,25 +1,14 @@
 # Hola Saathi website
 
-Static site. No build step, no dependencies.
+Static site. Everything visitors see is in `public/`. `vercel.json` tells Vercel to serve that folder as it is, without a build.
 
-## Before you deploy
+## Add to the existing project
 
-Copy the three policy PDFs from the current site into `policies/`, with the same file names:
-
-- HolaSaathi_Terms_and_Conditions.pdf
-- HolaSaathi_Privacy_Policy.pdf
-- HolaSaathi_Cancellation_Refund_Policy.pdf
-
-## Deploy on Vercel
-
-Command line: run `npx vercel` in this folder for a preview, then `npx vercel --prod`.
-
-Git: push this folder to a repository and import it in Vercel. Framework preset: Other. Leave the build command and output directory empty.
-
-Check the preview address first, then move the holasaathi.com domain to this project.
+1. Copy the `public` folder and `vercel.json` into the project's main folder (where `package.json` is). Merge with the existing `public` folder and replace files with the same name. Keep `public/policies`, which holds the policy PDFs.
+2. Commit and push, or run `npx vercel --prod`.
 
 ## Settings
 
-Links are in `const LINKS` at the top of `app.js`: app stores, social pages, contact form endpoint, Saathi sign-up address, GST and D&B logo images.
+Links are in `const LINKS` at the top of `public/app.js`: app stores, social pages, contact form endpoint, Saathi sign-up address, GST and D&B logo images.
 
 The contact form posts JSON (`name`, `email`, `topic`, `message`) to `formEndpoint`. While that is blank, it prepares an email instead.
