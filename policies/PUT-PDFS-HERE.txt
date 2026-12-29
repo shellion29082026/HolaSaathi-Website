@@ -1,0 +1,5 @@
+Copy these three files here from the current website project (public/policies):
+
+HolaSaathi_Terms_and_Conditions.pdf
+HolaSaathi_Privacy_Policy.pdf
+HolaSaathi_Cancellation_Refund_Policy.pdf
